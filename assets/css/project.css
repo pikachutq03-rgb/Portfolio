@@ -1,0 +1,411 @@
+/* ==========================================================================
+   project.css — dùng cho mọi trang dự án (bathing-ducks.html, 2-buns.html…)
+   ========================================================================== */
+
+/* ── SIDEBAR: thông tin dự án ──────────────── */
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex: 1;
+}
+
+.meta-label {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 6px;
+}
+
+.meta-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dust);
+  border: 1px solid rgba(196,149,106,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 32px;
+  border-top: 1px solid rgba(196,149,106,0.15);
+}
+
+/* Prev / Next */
+.project-nav { display: flex; flex-direction: column; gap: 12px; }
+
+.project-nav a {
+  font-size: 14px;
+  color: var(--dust);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+
+.project-nav a:hover { color: var(--warm); }
+
+.nav-dir {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--warm);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ── BỐ CỤC ẢNH ────────────────────────────── */
+/*
+  Mỗi hàng ảnh là một khối:
+    <div class="img-block layout-XXX reveal">
+      <div class="img-item"><img src="..."></div>
+      ...
+    </div>
+
+  .layout-full  → 1 ảnh full width
+  .layout-2col  → 2 ảnh bằng nhau
+  .layout-3col  → 3 ảnh bằng nhau
+  .layout-1-2   → trái nhỏ, phải to (1:2)
+  .layout-2-1   → trái to, phải nhỏ (2:1)
+  .layout-3-2   → trái to hơn (3:2)
+
+  Ảnh/video đứng một mình, giữ đúng tỉ lệ gốc:
+    <div class="stack-img reveal"><img src="..."></div>
+
+  Ảnh so sánh wireframe / render: xem .compare-block bên dưới.
+*/
+.images-stack {
+  padding: 40px 48px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.img-block { display: grid; gap: 12px; width: 100%; }
+
+.img-block.layout-full  { grid-template-columns: 1fr; }
+.img-block.layout-2col  { grid-template-columns: 1fr 1fr; }
+.img-block.layout-3col  { grid-template-columns: 1fr 1fr 1fr; }
+.img-block.layout-1-2   { grid-template-columns: 1fr 2fr; }
+.img-block.layout-2-1   { grid-template-columns: 2fr 1fr; }
+.img-block.layout-3-2   { grid-template-columns: 3fr 2fr; }
+
+.img-item {
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.img-item img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.layout-full .img-item img { min-height: 400px; }
+
+.img-item:hover img { transform: scale(1.015); }
+
+.stack-img {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: zoom-in;
+}
+
+.stack-img img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.stack-img:hover img { transform: scale(1.015); }
+
+/* Video: không hiện kính lúp vì bấm vào không phóng to */
+.stack-img:has(video), .stack-img video { cursor: auto; }
+
+/* ── TIÊU ĐỀ + MÔ TẢ DỰ ÁN (đầu trang) ─────── */
+.project-intro { padding: 24px 0 28px; max-width: 760px; }
+
+.intro-meta {
+  display: none; /* trên máy tính thông tin này đã nằm ở sidebar */
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.project-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.6vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--deep);
+  margin-bottom: 18px;
+}
+
+.project-description {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #7d6b5c;
+}
+
+/* ── SO SÁNH TRƯỚC / SAU (kéo thanh trượt) ─── */
+/*
+  <div class="compare-block reveal">
+    <span class="compare-label-left">Wireframe</span>
+    <span class="compare-label-right">Final render</span>
+    <img class="compare-before" src="..." alt="Wireframe">
+    <img class="compare-after"  src="..." alt="Final render">
+    <div class="compare-handle">
+      <div class="compare-line"></div>
+      <div class="compare-grip"><svg>...</svg></div>
+    </div>
+  </div>
+*/
+.compare-block {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: ew-resize;
+  user-select: none;
+  background: #111;
+  --split: 50%;
+}
+
+.compare-before,
+.compare-after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  min-height: 360px;
+}
+
+.compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+  transition: clip-path 0s;
+}
+
+.compare-label-left,
+.compare-label-right {
+  position: absolute;
+  top: 20px;
+  z-index: 4;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.compare-label-left {
+  left: 20px;
+  background: rgba(44,24,16,0.65);
+  color: rgba(245,240,232,0.7);
+  backdrop-filter: blur(6px);
+}
+
+.compare-label-right {
+  right: 20px;
+  background: rgba(196,149,106,0.75);
+  color: var(--bone);
+  backdrop-filter: blur(6px);
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--split);
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.compare-line {
+  width: 2px;
+  flex: 1;
+  background: rgba(245,240,232,0.9);
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+.compare-grip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bone);
+  border: 2px solid rgba(196,149,106,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+
+.compare-block:hover .compare-grip,
+.compare-block.dragging .compare-grip {
+  transform: translateY(-50%) scale(1.1);
+  border-color: var(--warm);
+}
+
+.compare-grip svg { color: var(--warm); }
+
+/* ── NEXT PROJECT ──────────────────────────── */
+.next-project {
+  height: 380px;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.next-project::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3a2010, #5a3020);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.next-project:hover::before { opacity: 1; }
+
+.next-inner { position: relative; z-index: 1; }
+
+.next-label {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(196,149,106,0.6);
+  margin-bottom: 20px;
+}
+
+.next-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  color: var(--bone);
+  line-height: 1.1;
+  transition: color 0.4s;
+}
+
+.next-project:hover .next-title { color: var(--warm); }
+
+.next-arrow {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm);
+  transition: gap 0.3s var(--ease);
+}
+
+.next-project:hover .next-arrow { gap: 20px; }
+
+/* ── LIGHTBOX (bấm ảnh để phóng to) ────────── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,22,18,0.96);
+  z-index: 900;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  backdrop-filter: blur(12px);
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 2px;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px; right: 32px;
+  font-size: 28px;
+  color: var(--bone);
+  cursor: pointer;
+  background: none;
+  border: none;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+.lightbox-close:hover { opacity: 1; }
+
+/* ── HIỆN DẦN KHI CUỘN ─────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar { padding: 24px 24px 20px; gap: 12px; }
+  .project-meta, .sidebar-footer { display: none; }
+
+  .intro-meta { display: block; }
+  .project-intro { padding: 8px 0 12px; }
+
+  /* Trang có class "mobile-1col" trên <body>: ảnh xếp 1 cột trên điện thoại */
+  .mobile-1col .images-stack { padding: 24px; }
+  .mobile-1col .img-block.layout-2col,
+  .mobile-1col .img-block.layout-3col,
+  .mobile-1col .img-block.layout-1-2,
+  .mobile-1col .img-block.layout-2-1,
+  .mobile-1col .img-block.layout-3-2 { grid-template-columns: 1fr; }
+}

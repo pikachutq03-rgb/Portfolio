@@ -1,0 +1,156 @@
+/* ==========================================================================
+   base.css — dùng chung cho mọi trang
+   Màu, font, nền nhiễu, sidebar, logo, con trỏ chuột tuỳ biến.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1612;
+  --bone: #f5f0e8;
+  --warm: #c4956a;
+  --dust: #9a8878;
+  --deep: #2c1810;
+  --sidebar-w: 280px;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Ảnh có width/height trong HTML để trình duyệt giữ chỗ trước khi tải; chiều cao tự co theo tỉ lệ */
+img { max-width: 100%; height: auto; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bone);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ─────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ── SIDEBAR ───────────────────────────────── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bone);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(196,149,106,0.2);
+  z-index: 100;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--warm), transparent);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--deep);
+  margin-bottom: 60px;
+  line-height: 1.3;
+  text-decoration: none;
+  display: block;
+}
+
+.logo span {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--warm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Link "← All Projects / Back to Work" (trang dự án, trang liên hệ) */
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dust);
+  text-decoration: none;
+  margin-bottom: 48px;
+  transition: color 0.3s var(--ease), gap 0.3s var(--ease);
+}
+
+.back-link:hover { color: var(--warm); gap: 14px; }
+.back-link svg { transition: transform 0.3s var(--ease); }
+.back-link:hover svg { transform: translateX(-3px); }
+
+/* ── MAIN ──────────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+/* ── CURSOR ────────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--warm);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s;
+  mix-blend-mode: multiply;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(196,149,106,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s var(--ease), top 0.12s var(--ease),
+              width 0.4s var(--ease), height 0.4s var(--ease);
+}
+
+/* Thiết bị cảm ứng (điện thoại, tablet): không dùng con trỏ tuỳ biến */
+@media (hover: none) {
+  .cursor, .cursor-ring { display: none; }
+}
+
+/* ── RESPONSIVE (phần chung) ───────────────── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(196,149,106,0.2);
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .sidebar::after { display: none; }
+  .logo { margin-bottom: 0; }
+  .main { margin-left: 0; }
+}
